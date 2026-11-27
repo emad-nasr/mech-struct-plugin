@@ -1,0 +1,10 @@
+{
+  "name": "mechanical-structural-engineering",
+  "version": "1.0.0",
+  "description": "General-purpose mechanical and structural engineering plugin powered by 16 hosted native Rust solvers for beams, 3D frames, buckling, bolted/welded joints, stress & fatigue, shafts, gears, springs, plates, pressure vessels, and tolerance stackups.",
+  "author": {
+    "name": "Emad Nasr"
+  },
+  "repository": "https://github.com/emad-nasr/mech-struct-plugin",
+  "license": "MIT"
+}

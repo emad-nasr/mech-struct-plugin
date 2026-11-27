@@ -1,0 +1,17 @@
+{
+  "name": "mechanical-structural-engineering",
+  "displayName": "Mechanical & Structural Engineering",
+  "version": "1.0.0",
+  "description": "General-purpose mechanical and structural engineering plugin powered by 16 hosted native Rust solvers for beams, 3D frames, buckling, bolted/welded joints, stress & fatigue, shafts, gears, springs, plates, pressure vessels, and tolerance stackups.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Emad Nasr"
+  },
+  "homepage": "https://mech-struct-mcp-729051267632.us-central1.run.app",
+  "repository": "https://github.com/emad-nasr/mech-struct-plugin",
+  "suggestedPrompts": [
+    "Design a 60 in x 30 in welded steel workbench frame for an 800 lb milling machine with under 0.5 mm deflection",
+    "Compare 4130 chromoly vs 6061-T6 aluminum for a 1.2 m cantilever arm carrying 1,800 N at the tip",
+    "Size a music-wire compression spring delivering 200 N at 30 mm stroke inside a 28 mm bore for infinite fatigue life"
+  ]
+}

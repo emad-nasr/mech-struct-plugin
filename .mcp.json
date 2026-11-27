@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mechanical-structural-engineering": {
+      "type": "http",
+      "url": "https://mech-struct-mcp-729051267632.us-central1.run.app/mcp"
+    }
+  }
+}
