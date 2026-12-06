@@ -1,8 +1,8 @@
 {
   "name": "mechanical-structural-engineering",
   "displayName": "Mechanical & Structural Engineering",
-  "version": "1.0.0",
-  "description": "General-purpose mechanical and structural engineering plugin powered by 16 hosted native Rust solvers for beams, 3D frames, buckling, bolted/welded joints, stress & fatigue, shafts, gears, springs, plates, pressure vessels, and tolerance stackups.",
+  "version": "2.0.0",
+  "description": "General-purpose mechanical, structural, and hardware DFM engineering plugin powered by 20 hosted native Rust solvers: 16 free core solvers (beams, 3D frames, buckling, bolted/welded joints, stress/fatigue, shafts, gears, springs, plates, ASME vessels, stackups) + 4 Pro solvers (72-profile Stock Auto-Optimizer, Printable PE Calc Sheets + SVG plots, CAD STEP DFM & KiCad PCB DFM).",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Emad Nasr"

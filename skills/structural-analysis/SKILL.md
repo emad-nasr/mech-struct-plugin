@@ -18,9 +18,10 @@ Use the bundled structural analysis tools (paired with `lookup_material` and `co
    - Convert Imperial/US Customary loads and spans (`lbf`, `kip`, `psi`, `ksi`, `in`, `ft`) with `convert_units` before calling structural solvers.
    - Fetch exact `youngs_modulus_gpa`, `yield_strength_mpa`, `ultimate_strength_mpa`, and `density_kg_m3` with `lookup_material` (pass `operating_temp_c` if elevated).
 
-2. **Section Sizing (`calc_section_properties`)**
+2. **Section Sizing (`calc_section_properties` & Pro `optimize_standard_section`)**
    - Supports `solid_rect`, `solid_circle`, `hollow_circle`, `rect_tube`, `i_beam`, `c_channel`, `l_angle`, and `t_section`.
    - Always check `slenderness_b_t` (`D/t` or `b/t`) against local buckling limits on thin-walled sections.
+   - When asked to select the lightest, cheapest, or shallowest off-the-shelf member, call **`optimize_standard_section`** (Pro) to sweep 72 real stock profiles (AISC W-beams, ASTM A500 HSS, DOM round tube/Sch 40 pipe, and 80/20 & metric T-slot extrusions) in one pass.
 
 3. **Member & Frame Analysis**
    - **Single-span beams (`analyze_beam_1d`):** Supports arbitrary combinations of `point_loads`, `distributed_loads` (partial or full), `point_moments`, and self-weight. Inspect `yield_safety_factor`, `max_deflection_mm`, `span_to_deflection_ratio` (`L/240` or `L/360`), and `equilibrium_residual`.

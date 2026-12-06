@@ -17,6 +17,7 @@ When a user asks for a full design, trade study, or calculation deliverable, pre
    - **Step-by-Step Verification:** Reference applicable standards (`AISC 360-22`, `AWS D1.1`, `ASME BPVC VIII-1`, `AGMA 2001`, `ISO 281`, `Shigley`, `Roark`).
    - **Manufacturing Callouts:** Standard stock tube/bar sizes, bolt class & tightening torque, weld leg & electrode (`E70XX`), machining tolerances.
 
-2. **Visual Diagrams (HTML/SVG artifact via `generative_ui`):**
+2. **Visual Diagrams (HTML/SVG artifact via `generative_ui`) & Printable PE Calc Sheets (`generate_calc_sheet` — Pro):**
    - For beams solved via `analyze_beam_1d`, plot the exact 21-point `profile_samples` (`[x_m, V_N, M_Nm, y_mm]`) as a clean 3-panel Shear Force, Bending Moment, and Deflection chart.
    - For bolted joints, trusses, springs, or cross-sections, include a crisp, dimensioned schematic labeling loads, reactions, bolt coordinates, and critical stress locations.
+   - When the user wants a printable HTML/PDF calculation package with a deterministic SHA-256 verification ID (`CALC-...`), BOM roll-up, embedded SVG beam plots, and shareable preview link, call **`generate_calc_sheet`** (Pro).

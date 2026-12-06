@@ -1,15 +1,15 @@
-# Mechanical & Structural Engineering Plugin (Antigravity / Claude Code / MCP)
+# Mechanical & Structural Engineering Plugin (`v2.0`)
 
-Turn your AI assistant (**Google Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, or any MCP client) into a general-purpose mechanical and structural engineering workbench.
+Turn your AI coding agent (**Google Antigravity**, **Claude Code**, **Cursor**, **Windsurf**, or any MCP client) into a deterministic mechanical, structural, and hardware DFM engineering workbench.
 
-**Zero binary downloads, zero local build steps.** All 16 deterministic native Rust (`-O3`) engineering solvers run in the cloud behind the scenes via Streamable HTTP MCP — working identically on **macOS, Windows, and Linux**.
+**Zero binary downloads, zero local build steps.** All **20 compiled native Rust (`-O3`) engineering solvers** run behind the scenes via Streamable HTTP MCP (2025-03-26) — working identically on **macOS, Windows, and Linux**.
 
+- **Live Storefront, Interactive Stock Auto-Sizer & Pricing:** https://mech-struct-mcp-729051267632.us-central1.run.app
 - **Hosted Streamable HTTP MCP Endpoint:** `https://mech-struct-mcp-729051267632.us-central1.run.app/mcp`
-- **Status & Quick-Copy Setup:** `https://mech-struct-mcp-729051267632.us-central1.run.app`
 
 ---
 
-## 10-Second Install
+## 10-Second Install (Free Core Tier — Zero Signup)
 
 ### Google Antigravity
 Clone this lightweight plugin (manifest, skills, and calculation-integrity rules only) into your plugins directory:
@@ -21,8 +21,8 @@ git clone https://github.com/emad-nasr/mech-struct-plugin.git \
 
 Restart Antigravity once — the cloud MCP connection, 3 engineering skills, and always-on verification rules activate automatically.
 
-### Claude Code / Cursor / Windsurf / Any MCP Client
-Add the hosted Streamable HTTP MCP URL to your MCP config (`~/.claude.json`, `.mcp.json`, or Cursor MCP settings):
+### Cursor / Windsurf / Any MCP Client
+Add the hosted Streamable HTTP MCP URL to your MCP config (`.mcp.json` or Cursor/Windsurf MCP settings):
 
 ```json
 {
@@ -34,23 +34,53 @@ Add the hosted Streamable HTTP MCP URL to your MCP config (`~/.claude.json`, `.m
 }
 ```
 
+### Claude Code CLI
+```bash
+claude mcp add --transport http mech-struct \
+  "https://mech-struct-mcp-729051267632.us-central1.run.app/mcp"
+```
+
+### Unlocking Pro / Team Tier (Unlimited + 4 Pro Hardware & Calc-Sheet Tools)
+Pass your Bearer API key (`ms_pro_...` or `ms_team_...`) in the MCP `headers` block (or as `?key=ms_pro_...` on clients without custom headers):
+
+```json
+{
+  "mcpServers": {
+    "mechanical-structural-engineering": {
+      "url": "https://mech-struct-mcp-729051267632.us-central1.run.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ms_pro_YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
 ---
 
-## Example Prompts
+## Plans & Pricing
 
-Just describe any mechanical or structural engineering problem in plain English:
+| Tier | Price | Included Tools & Quota |
+| :--- | :--- | :--- |
+| **Free Core** | `$0 / mo` | All **16 Core Mechanical & Structural Solvers**, `25` calls/day per IP, zero signup |
+| **Pro Engineer** | `$49 / mo` | **Unlimited calls** across all **20 Rust Solvers** including Stock Auto-Optimizer (72 profiles), Printable PE Calc Sheets + SVG plots, CAD STEP DFM & KiCad PCB DFM |
+| **Hardware Team** | `$149 / mo` | Up to 5 seats, shared Team API key, GitHub Actions CI PR hardware audits, custom catalog & material additions |
 
-- *"Design a 60 in × 30 in × 34 in tall welded steel workbench frame holding an 800 lb milling machine with under 0.5 mm top deflection, and check the corner fillet welds."*
-- *"Compare a 1.2 m round tube cantilever arm carrying 1,800 N at the tip in AISI 4130 Chromoly vs 6061-T6 aluminum — which is lighter for FoS ≥ 2.0 and < 15 mm deflection?"*
-- *"Size a music-wire helical compression spring delivering 200 N at 30 mm stroke inside a 28 mm bore with infinite fatigue life."*
-- *"Verify a 4-bolt M10 Class 10.9 wall bracket (80 × 100 mm pattern) taking 15 kN downward at 160 mm eccentricity — report shear, interaction ratio, plate bearing, and tightening torque."*
-- *"Run a 1D + thermal CTE tolerance stackup on an aluminum housing and steel shaft across a 60 °C temperature swing."*
+Upgrade or try the live interactive Stock Auto-Sizer at https://mech-struct-mcp-729051267632.us-central1.run.app/#pricing.
 
 ---
 
-## 16 Hosted Engineering Solvers
+## 20 Hosted Engineering Solvers
 
-### Structural Engineering (`7` Tools)
+### Pro Hardware, DFM & Reporting Solvers (`4` Tools — Pro / Team)
+| Tool | Capabilities & Standards |
+| :--- | :--- |
+| `optimize_standard_section` | Searches **72 real stock profiles** (AISC W-beams, ASTM A500 HSS, DOM round tube / Sch 40 pipe, 80/20 & metric T-slot extrusions) using 60-element Hermitian FEA or AISC 360-22 buckling to rank top-5 compliant stock sections by min mass, min cost, or min depth in `< 2 ms` |
+| `generate_calc_sheet` | Generates PE-reviewable printable HTML/PDF calculation sheets with governing pass/fail summary table, inline SVG SFD/BMD/Deflection diagrams, BOM mass/cost totals, deterministic SHA-256 `calc_id`, and hosted preview URL |
+| `audit_cad_step_dfm` | Native ASCII STEP AP203/AP214 parser + CNC (3/5-axis), sheet-metal, and 3DP DFM auditor (thin walls, internal corner radii, deep pocket L/D, hole drilling & thread depth, 3D assembly keep-out interference, billet mass & fab cost) |
+| `audit_kicad_pcb_dfm` | Native `.kicad_pcb` S-expression parser + JLCPCB/PCBWay/OSHPark DFM auditor, IPC-2221 external-layer power trace heating ($\Delta T$), IPC-2221B Table 6-1 HV clearance, and board thermal budget |
+
+### Structural Engineering (`7` Core Free Tools)
 | Tool | Capabilities & Standards |
 | :--- | :--- |
 | `calc_section_properties` | Exact `A`, `Ix`, `Iy`, `J`, `Sx`, `Sy`, `Zx`, `rx/ry`, `b/t`, and mass/m across 8 shapes (`solid_rect`, `solid_circle`, `hollow_circle`, `rect_tube`, `i_beam`, `c_channel`, `l_angle`, `t_section`) |
@@ -61,7 +91,7 @@ Just describe any mechanical or structural engineering problem in plain English:
 | `analyze_weld_joint` | `AWS D1.1` / `AISC J2.4` linear & all-around rectangular hollow tube fillet weld throat stress |
 | `analyze_foundation` | Meyerhof/Terzaghi spread footing bearing, overturning, sliding, middle-third kern uplift, and elastic settlement |
 
-### Mechanical & Machine Design (`9` Tools)
+### Mechanical & Machine Design (`9` Core Free Tools)
 | Tool | Capabilities & Standards |
 | :--- | :--- |
 | `lookup_material` | 30+ metals, stainless steels, aluminum, titanium, superalloys, composites, polymers, timber & concrete with temperature derating |
@@ -76,11 +106,11 @@ Just describe any mechanical or structural engineering problem in plain English:
 
 ---
 
-## Verification & Accuracy
+## Verification & Privacy
 
-- **32 / 32 textbook ground-truth tests passing** (Roark, Shigley, AISC 360-22, ASME BPVC VIII-1, AGMA 2001, ISO 281, AWS D1.1, Meyerhof) with **0.0061% max relative error**.
-- **Privacy:** The hosted endpoint is stateless and **never stores or logs your geometry, loads, dimensions, or tool arguments**. Only anonymous aggregate event counts (client name, tool name, latency, error boolean) are recorded for uptime monitoring.
-- **Disclaimer:** Intended for rapid preliminary sizing, trade studies, and sanity checks — not a substitute for licensed Professional Engineer (PE) sign-off or full nonlinear FEA.
+- **42 / 42 deterministic ground-truth, stock-optimizer, PE calc-sheet, and CAD/PCB DFM evals passing (20/20 tool coverage)** with **0.0061% max textbook relative error**.
+- **Zero Payload Logging:** The hosted endpoint is stateless and **never stores or logs your CAD files, PCB layouts, loads, dimensions, or tool arguments**. Only anonymous aggregate event counts (tool name, tier, latency, error boolean) are recorded for uptime monitoring.
+- **Disclaimer:** Intended for rapid preliminary sizing, DFM audits, and trade studies — not a substitute for licensed Professional Engineer (PE) sign-off or full nonlinear FEA.
 
 ## License
 
